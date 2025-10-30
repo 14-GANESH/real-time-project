@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration | E-Mentoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .registration-box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 650px;
+      color: #333;
+      animation: fadeSlide 0.6s ease;
+    }
+
+    @keyframes fadeSlide {
+      0% {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    h4 {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #444;
+      display: flex;
+      align-items: center;
+    }
+
+    h4 i {
+      margin-right: 8px;
+      color: #0d6efd;
+    }
+
+    label {
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 10px 15px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid #ccc;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 10px rgba(13, 110, 253, 0.3);
+      background: #fff;
+    }
+
+    .btn-custom {
+      background: linear-gradient(to right, #667eea, #764ba2);
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #fff;
+      padding: 12px 20px;
+      transition: 0.3s ease-in-out;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(to right, #764ba2, #667eea);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-outline-secondary {
+      border-radius: 30px;
+      font-weight: 500;
+    }
+
+    .text-center p {
+      margin-top: 25px;
+    }
+
+    ::placeholder {
+      color: #999;
+      font-size: 0.9rem;
+    }
+  </style>
+
+  <script>
+    function validateForm(event) {
+      // Validate the fields for Parent's Information
+      const fatherName = document.getElementById('id_father_name').value;
+      const fatherPhone = document.getElementById('id_father_phone').value;
+      const motherName = document.getElementById('id_mother_name').value;
+      const motherPhone = document.getElementById('id_mother_phone').value;
+      const studentPhone = document.getElementById('id_student_phone').value;
+
+      if (!fatherName || !fatherPhone || !motherName || !motherPhone || !studentPhone) {
+        event.preventDefault(); // Prevent form submission
+        alert("Please fill in all fields for Parent's Information and Student's Phone Number.");
+        return false;
+      }
+
+      // Validate Student Info (you can add further checks here if needed)
+      const rollNumber = document.getElementById('id_roll_number').value;
+      if (!rollNumber) {
+        event.preventDefault();
+        alert("Please provide your Roll Number.");
+        return false;
+      }
+
+      return true; // Allow form submission if all fields are valid
+    }
+  </script>
+</head>
+<body>
+
+  <div class="registration-box">
+    <h2><i class="bi bi-person-plus-fill me-2"></i>Student Registration</h2>
+
+    <!-- ⚠️ Alert Box Here -->
+    <div class="alert alert-warning d-flex align-items-center" role="alert">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <div><strong>Note:</strong> Your <u>username</u> must be your <strong>Roll Number</strong> (e.g., 21CS1234).
+      </div>
+    </div>
+
+    <form method="post" onsubmit="return validateForm(event)">
+      {% csrf_token %}
+      <h4><i class="bi bi-mortarboard-fill"></i>Student Info</h4>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          {{ student_form.name.label_tag }} {{ student_form.name }}
+        </div>
+        <div class="col-md-6 mb-3">
+          {{ student_form.roll_number.label_tag }} {{ student_form.roll_number }}
+        </div>
+        <div class="col-md-6 mb-3">
+          {{ student_form.branch.label_tag }} {{ student_form.branch }}
+        </div>
+        <div class="col-md-6 mb-3">
+          {{ student_form.year.label_tag }} {{ student_form.year }}
+        </div>
+        
+      </div>
+
+      <h4><i class="bi bi-people-fill"></i>Parent Details</h4>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          {{ student_form.father_name.label_tag }} {{ student_form.father_name }}
+        </div>
+        <div class="col-md-6 mb-3">
+          {{ student_form.father_phone.label_tag }} {{ student_form.father_phone }}
+        </div>
+        <div class="col-md-6 mb-3">
+          {{ student_form.mother_name.label_tag }} {{ student_form.mother_name }}
+        </div>
+        <div class="col-md-6 mb-3">
+          {{ student_form.mother_phone.label_tag }} {{ student_form.mother_phone }}
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="id_student_phone">Student's Phone Number</label>
+          <input type="text" id="id_student_phone" name="student_phone" class="form-control" placeholder="Enter student's phone number" required>
+        </div>
+      </div>
+
+      <h4><i class="bi bi-person-circle"></i>Account Info</h4>
+      {{ user_form.as_p }}
+
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-custom">
+          <i class="bi bi-check2-circle me-1"></i> Register Now
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center mt-4">
+      <p>Are you a teacher?</p>
+      <a href="{% url 'register_teacher' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-person-badge me-1"></i> Register as Teacher
+      </a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

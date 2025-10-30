@@ -1,0 +1,39 @@
+{% extends 'emontoring/file.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded-4">
+        <h2 class="text-center mb-4 text-primary">Mark Attendance</h2>
+
+        <form method="post" action="{% url 'mark_attendance' %}" novalidate>
+            {% csrf_token %}
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="id_student" class="form-label">Student</label>
+                    {{ form.student|add_class:"form-select" }}
+                </div>
+                <div class="col-md-6">
+                    <label for="id_date" class="form-label">Date</label>
+                    {{ form.date|add_class:"form-control" }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="id_status" class="form-label">Status</label>
+                {{ form.status|add_class:"form-select" }}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_remarks" class="form-label">Remarks</label>
+                {{ form.remarks|add_class:"form-control" }}
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill">Submit Attendance</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+<!-- assignment_submitted_students.html -->
+
+<h2>Students who submitted: {{ assignment.title }}</h2>
+
+<ul>
+  {% for submission in submissions %}
+    <li>
+      <strong>{{ submission.student.name }}</strong><br>
+      File: <a href="{{ submission.submitted_file.url }}" target="_blank">View</a><br>
+      Submitted at: {{ submission.submitted_at }}
+    </li>
+  {% empty %}
+    <li>No students have submitted this assignment yet.</li>
+  {% endfor %}
+</ul>

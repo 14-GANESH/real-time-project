@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor List | E-Mentoring</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .mentor-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .mentor-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Our Mentors</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for mentor in teachers %}
+        <div class="col">
+            <div class="mentor-card p-3">
+                <h5>{{ mentor.user.get_full_name }}</h5>
+                <p><strong>Employee ID:</strong> {{ mentor.employee_id }}</p>
+                <p><strong>Department:</strong> {{ mentor.department }}</p>
+                <p><strong>Designation:</strong> {{ mentor.designation }}</p>
+                <p><strong>Email:</strong> {{ mentor.user.email }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center text-muted">No mentors found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
